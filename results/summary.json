@@ -1,0 +1,113 @@
+{
+  "aoi": {
+    "name": "Lower Romagna plain (Conselice - Lugo - Bagnacavallo)",
+    "bbox": [
+      11.7,
+      44.35,
+      12.15,
+      44.62
+    ],
+    "crs": "EPSG:32632",
+    "resolution_m": 20
+  },
+  "post_event": "S2A_32TQQ_20230523_0_L2A",
+  "valid_fraction": 0.9999712390760467,
+  "permanent_water_km2": 45.302,
+  "flood_area_km2": {
+    "MNDWI > 0": 72.778,
+    "MNDWI Otsu": 64.74000000000001,
+    "GBM weak labels": 57.589600000000004,
+    "GBM + human labels": 84.03880000000001
+  },
+  "strata_pixels": {
+    "no_flood": 2702103,
+    "all_flood": 140071,
+    "disagree": 43603
+  },
+  "info": {
+    "otsu_threshold": 0.0834256112575531,
+    "weak_labels": {
+      "water_px": 177075,
+      "land_px": 1770005,
+      "unlabelled_px": 938697
+    },
+    "human_labels": {
+      "n": 99,
+      "water": 44
+    },
+    "GBM weak labels": {
+      "cv_weak_accuracy": 0.9999874992187012,
+      "cv_weak_accuracy_sd": 2.5001562597681824e-05,
+      "top_features": {
+        "blue": 0.0,
+        "green": 0.0,
+        "red": 0.0,
+        "rededge1": 0.0,
+        "rededge2": 0.0,
+        "rededge3": 0.0
+      }
+    },
+    "GBM + human labels": {
+      "cv_weak_accuracy": 0.9996254449766558,
+      "cv_weak_accuracy_sd": 3.968269147758227e-05,
+      "top_features": {
+        "rededge3": 0.06565656565656569,
+        "pre_swir16": 0.008080808080808133,
+        "mndwi": 0.006060606060606077,
+        "pre_nir": 0.005050505050505094,
+        "nir08": 0.002020202020202033,
+        "blue": 0.0
+      }
+    }
+  },
+  "accuracy": [
+    {
+      "method": "MNDWI > 0",
+      "overall_accuracy": 0.9717993282225204,
+      "oa_se": 0.018835321649764664,
+      "users_accuracy": 0.8552163614893804,
+      "ua_se": 0.031797732560404884,
+      "producers_accuracy": 0.7400506785039271,
+      "pa_se": 0.1894721903276992,
+      "f1": 0.793476493553745,
+      "mapped_flood_km2": 72.778
+    },
+    {
+      "method": "MNDWI Otsu",
+      "overall_accuracy": 0.9704394622314891,
+      "oa_se": 0.018836256092021136,
+      "users_accuracy": 0.8838530191374537,
+      "ua_se": 0.034477015460500915,
+      "producers_accuracy": 0.6863852775296375,
+      "pa_se": 0.17597343307193128,
+      "f1": 0.7727027179552849,
+      "mapped_flood_km2": 64.74000000000001
+    },
+    {
+      "method": "GBM weak labels",
+      "overall_accuracy": 0.9681730189131038,
+      "oa_se": 0.01883561481311012,
+      "users_accuracy": 0.9209838838059017,
+      "ua_se": 0.03827567782453768,
+      "producers_accuracy": 0.6182714993699625,
+      "pa_se": 0.15861560691319893,
+      "f1": 0.7398617447890888,
+      "mapped_flood_km2": 57.589600000000004
+    },
+    {
+      "method": "GBM + human labels",
+      "overall_accuracy": 0.9517124226854673,
+      "oa_se": 0.02629041577092979,
+      "users_accuracy": 0.6641850724655619,
+      "ua_se": 0.16593870038811748,
+      "producers_accuracy": 0.6884493314132641,
+      "pa_se": 0.1764952118430953,
+      "f1": 0.6760995694954235,
+      "mapped_flood_km2": 84.03880000000001
+    }
+  ],
+  "reference_flood_km2": 84.49973200000001,
+  "reference_flood_km2_ci95": 42.61318397077966,
+  "n_labelled": 200,
+  "best_method": "MNDWI > 0"
+}

@@ -1,0 +1,17 @@
+features,weight,human_cv_accuracy
+MNDWI > 0 (no training),,0.747
+spectral,0,0.708
+spectral,5,0.731
+spectral,20,0.724
+spectral,50,0.741
+spectral,200,0.728
+spectral+change,0,0.708
+spectral+change,5,0.727
+spectral+change,20,0.742
+spectral+change,50,0.751
+spectral+change,200,0.749
+spectral+change+terrain,0,0.708
+spectral+change+terrain,5,0.724
+spectral+change+terrain,20,0.734
+spectral+change+terrain,50,0.741
+spectral+change+terrain,200,0.728

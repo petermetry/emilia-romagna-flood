@@ -1,0 +1,48 @@
+# Emilia-Romagna May 2023 flood mapping from Sentinel-2.
+
+[aoi]
+name = "Lower Romagna plain (Conselice - Lugo - Bagnacavallo)"
+bbox = [11.70, 44.35, 12.15, 44.62]      # lon/lat
+crs = "EPSG:32632"                        # native UTM zone of tile 32TQQ
+resolution_m = 20
+
+[stac]
+url = "https://earth-search.aws.element84.com/v1"
+collection = "sentinel-2-l2a"
+post_event = "S2A_32TQQ_20230523_0_L2A"   # 6 days after the 16-17 May levee breaches
+# clear, full-coverage scenes before the event, used for "normally water" (permanent water)
+pre_event = ["S2B_32TQQ_20230207_0_L2A", "S2A_32TQQ_20230212_0_L2A",
+             "S2B_32TQQ_20230217_0_L2A", "S2A_32TQQ_20230403_0_L2A"]
+bands = ["blue", "green", "red", "rededge1", "rededge2", "rededge3", "nir", "nir08", "swir16", "swir22"]
+pre_bands = ["green", "nir", "swir16"]
+
+[dem]
+# Copernicus GLO-30 DSM, public COGs on AWS
+url = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_{lat}_00_{lon}_00_DEM/Copernicus_DSM_COG_10_{lat}_00_{lon}_00_DEM.tif"
+relative_window_m = 2000                  # "height above local minimum" window
+
+[water]
+mndwi_fixed = 0.0
+permanent_min_fraction = 0.5              # water in >= 50% of clear pre-event scenes
+# weak labels for the classifier (conservative, high-precision rules)
+weak_water = { mndwi_min = 0.35, ndwi_min = 0.25 }
+weak_land  = { mndwi_max = -0.35, ndvi_min = 0.15 }
+samples_per_class = 40000
+cv_block_km = 3.0
+seed = 42
+
+[training]
+# Hand-labelled training points for the human-in-the-loop model, drawn only where
+# the spectral evidence is ambiguous (-0.35 < MNDWI < 0.35) and never at reference points.
+labels = "labels/training_points.csv"
+n_points = 100
+mndwi_bins = [[-0.35, -0.15], [-0.15, 0.05], [0.05, 0.35]]   # 33 points from each band of ambiguity
+weight = 50.0                 # chosen by CV on the training points (results/training/tuning.csv)
+seed = 99
+
+[assessment]
+# Stratified random sampling for accuracy assessment (Olofsson et al. 2014).
+labels = "labels/reference_points.csv"
+n_per_stratum = { all_flood = 50, no_flood = 50, disagree = 100 }
+chip_px = 48
+seed = 7

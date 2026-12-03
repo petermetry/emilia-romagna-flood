@@ -1,0 +1,17 @@
+name: emiliaflood
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - rasterio
+  - pyproj
+  - pystac-client
+  - scikit-learn
+  - matplotlib
+  - pytest
+  - pip
+  - pip:
+      - -e .
