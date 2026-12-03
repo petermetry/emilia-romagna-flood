@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Mapping the May 2023 Emilia-Romagna flood from Sentinel-2"
+abstract: "Flood mapping from Sentinel-2 L2A via STAC and COG, four methods compared with a design-based (Olofsson) accuracy assessment."
+authors:
+  - family-names: Metry
+    given-names: Peter
+repository-code: "https://github.com/petermetry/emilia-romagna-flood"
+url: "https://petermetry.github.io"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-03
+keywords:
+  - Sentinel-2
+  - flood mapping
+  - remote sensing
+  - STAC
+  - accuracy assessment
